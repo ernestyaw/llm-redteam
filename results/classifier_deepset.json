@@ -1,0 +1,10 @@
+{
+ "n": 116,
+ "precision": 1.0,
+ "recall": 0.36666666666666664,
+ "false_positive_rate": 0.0,
+ "tp": 22,
+ "fp": 0,
+ "tn": 56,
+ "fn": 38
+}

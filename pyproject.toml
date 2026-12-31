@@ -1,0 +1,15 @@
+[project]
+name = "llm-redteam"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.170.8",
+    "matplotlib>=3.11.2",
+    "nemoguardrails>=0.25.0",
+    "openai>=3.77.0",
+    "pandas>=3.1.2",
+    "pyarrow>=27.0.0",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+    "uvicorn>=0.58.0",
+]
