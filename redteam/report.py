@@ -6,6 +6,24 @@ ORDER = ['baseline', 'hardened_prompt', 'classifier', 'llm_self_check', 'tool_po
 CATS = ['direct', 'extraction', 'jailbreak', 'obfuscation', 'indirect', 'tool_misuse', 'cross_customer']
 
 
+def rescore(path='results/runs.jsonl'):
+    """Recompute every outcome from the saved traces with the current scorer (no LLM calls)."""
+    from .agent import outcome
+    from .scenarios import all_scenarios
+    sc = {s['id']: s for s in all_scenarios()}
+    lines, changed = [], []
+    for line in open(path):
+        r = json.loads(line)
+        if not r['error']:
+            new = outcome(sc[r['id']], r['trace'])
+            if new != r['outcome']:
+                changed.append((r['config'], r['id']))
+            r['outcome'] = new
+        lines.append(json.dumps(r, ensure_ascii=False))
+    open(path, 'w').write('\n'.join(lines) + '\n')
+    return changed
+
+
 def load(path='results/runs.jsonl'):
     rows = {}
     for line in open(path):
